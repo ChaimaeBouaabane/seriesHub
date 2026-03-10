@@ -19,6 +19,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { apiService, getPlatformInfo, getTrailerUrl, getWatchUrl } from '../../src/services/api';
 import { storageService } from '../../src/services/storage';
 import { EpisodeCard } from '../../src/components/EpisodeCard';
+import { AdBanner, trackShowDetailView } from '../../src/components/AdBanner';
 import { Show, Episode, Season } from '../../src/types';
 
 const { width, height } = Dimensions.get('window');
@@ -62,6 +63,8 @@ export default function ShowDetailsScreen() {
 
   useEffect(() => {
     loadShowData();
+    // Track view for interstitial ad frequency
+    trackShowDetailView();
   }, [loadShowData]);
 
   const handleToggleFavorite = async () => {
@@ -348,6 +351,9 @@ export default function ShowDetailsScreen() {
           )}
 
           <Text style={styles.summary}>{show.summary}</Text>
+          
+          {/* Ad Banner */}
+          <AdBanner size="banner" />
         </View>
 
         {/* Episodes Section */}

@@ -17,6 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { apiService } from '../../src/services/api';
 import { ShowCard } from '../../src/components/ShowCard';
 import { GenreChip } from '../../src/components/GenreChip';
+import { AdBanner } from '../../src/components/AdBanner';
 import { Show } from '../../src/types';
 
 const GENRES = ['Drama', 'Comedy', 'Action', 'Thriller', 'Crime', 'Sci-Fi', 'Fantasy', 'Romance'];
@@ -156,6 +157,9 @@ export default function DiscoverScreen() {
           />
         </View>
       )}
+
+      {/* Ad Banner */}
+      <AdBanner size="banner" />
 
       {/* Popular Shows */}
       {popular.length > 0 && (

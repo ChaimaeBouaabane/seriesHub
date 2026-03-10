@@ -29,14 +29,67 @@
       "tv series",
       "entertainment",
       "what to watch",
-      "show recommendations"
+      "show recommendations",
+      "series hub",
+      "track tv shows",
+      "episode reminder",
+      "streaming tracker",
+      "watch list app"
     ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.serieshub.app",
       "buildNumber": "1",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Save show posters to your gallery"
+        "NSPhotoLibraryUsageDescription": "Save show posters to your gallery",
+        "NSUserTrackingUsageDescription": "This allows us to provide you with personalized ads",
+        "SKAdNetworkItems": [
+          { "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork" },
+          { "SKAdNetworkIdentifier": "4fzdc2evr5.skadnetwork" },
+          { "SKAdNetworkIdentifier": "2fnua5tdw4.skadnetwork" },
+          { "SKAdNetworkIdentifier": "ydx93a7ass.skadnetwork" },
+          { "SKAdNetworkIdentifier": "5a6flpkh64.skadnetwork" },
+          { "SKAdNetworkIdentifier": "p78aez3dss.skadnetwork" },
+          { "SKAdNetworkIdentifier": "v72qych5uu.skadnetwork" },
+          { "SKAdNetworkIdentifier": "c6k4g5qg8m.skadnetwork" },
+          { "SKAdNetworkIdentifier": "s39g8k73mm.skadnetwork" },
+          { "SKAdNetworkIdentifier": "3qy4746246.skadnetwork" },
+          { "SKAdNetworkIdentifier": "3sh42y64q3.skadnetwork" },
+          { "SKAdNetworkIdentifier": "f38h382jlk.skadnetwork" },
+          { "SKAdNetworkIdentifier": "hs6bdukanm.skadnetwork" },
+          { "SKAdNetworkIdentifier": "prcb7njmu6.skadnetwork" },
+          { "SKAdNetworkIdentifier": "v4nxqhlyqp.skadnetwork" },
+          { "SKAdNetworkIdentifier": "wzmmz9fp6w.skadnetwork" },
+          { "SKAdNetworkIdentifier": "yclnxrl5pm.skadnetwork" },
+          { "SKAdNetworkIdentifier": "t38b2kh725.skadnetwork" },
+          { "SKAdNetworkIdentifier": "7ug5zh24hu.skadnetwork" },
+          { "SKAdNetworkIdentifier": "9rd848q2bz.skadnetwork" },
+          { "SKAdNetworkIdentifier": "n6fk4nfna4.skadnetwork" },
+          { "SKAdNetworkIdentifier": "kbd757ywx3.skadnetwork" },
+          { "SKAdNetworkIdentifier": "9t245vhmpl.skadnetwork" },
+          { "SKAdNetworkIdentifier": "4468km3ulz.skadnetwork" },
+          { "SKAdNetworkIdentifier": "m8dbw4sv7c.skadnetwork" },
+          { "SKAdNetworkIdentifier": "ejvt5qm6ak.skadnetwork" },
+          { "SKAdNetworkIdentifier": "5lm9lj6jb7.skadnetwork" },
+          { "SKAdNetworkIdentifier": "44jx6755aq.skadnetwork" },
+          { "SKAdNetworkIdentifier": "tl55sbb4fm.skadnetwork" },
+          { "SKAdNetworkIdentifier": "2u9pt9hc89.skadnetwork" },
+          { "SKAdNetworkIdentifier": "8s468mfl3y.skadnetwork" },
+          { "SKAdNetworkIdentifier": "glqzh8vber.skadnetwork" },
+          { "SKAdNetworkIdentifier": "av6w8kgt66.skadnetwork" },
+          { "SKAdNetworkIdentifier": "klf5c3l5u5.skadnetwork" },
+          { "SKAdNetworkIdentifier": "ppxm28t8ap.skadnetwork" },
+          { "SKAdNetworkIdentifier": "424m5254lk.skadnetwork" },
+          { "SKAdNetworkIdentifier": "uw77j35x4d.skadnetwork" },
+          { "SKAdNetworkIdentifier": "578prtvx9j.skadnetwork" },
+          { "SKAdNetworkIdentifier": "4dzt52r2t5.skadnetwork" },
+          { "SKAdNetworkIdentifier": "e5fvkxwrpn.skadnetwork" },
+          { "SKAdNetworkIdentifier": "8c4e2ghe7u.skadnetwork" },
+          { "SKAdNetworkIdentifier": "zq492l623r.skadnetwork" },
+          { "SKAdNetworkIdentifier": "3rd42ekr43.skadnetwork" },
+          { "SKAdNetworkIdentifier": "3qcr597p9d.skadnetwork" }
+        ],
+        "GADApplicationIdentifier": "ca-app-pub-7833741634331980~6697603699"
       }
     },
     "android": {
@@ -49,7 +102,8 @@
       "edgeToEdgeEnabled": true,
       "permissions": [
         "android.permission.INTERNET",
-        "android.permission.ACCESS_NETWORK_STATE"
+        "android.permission.ACCESS_NETWORK_STATE",
+        "com.google.android.gms.permission.AD_ID"
       ]
     },
     "web": {
@@ -66,6 +120,13 @@
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#1a1a2e"
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-7833741634331980~4570133808",
+          "iosAppId": "ca-app-pub-7833741634331980~6697603699"
         }
       ]
     ],
