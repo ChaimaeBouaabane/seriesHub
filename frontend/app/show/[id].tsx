@@ -1,4 +1,4 @@
-// SeriesHub Show Details Screen
+// SeriesHub Show Details Screen with Watch Options
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
@@ -9,12 +9,14 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Dimensions,
+  Linking,
   Alert,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { apiService } from '../../src/services/api';
+import * as WebBrowser from 'expo-web-browser';
+import { apiService, getPlatformInfo, getTrailerUrl, getWatchUrl } from '../../src/services/api';
 import { storageService } from '../../src/services/storage';
 import { EpisodeCard } from '../../src/components/EpisodeCard';
 import { Show, Episode, Season } from '../../src/types';
@@ -101,8 +103,66 @@ export default function ShowDetailsScreen() {
     setWatchedEpisodes(prev => [...new Set([...prev, ...seasonEpisodes])]);
   };
 
+  // Open trailer on YouTube
+  const handleWatchTrailer = async () => {
+    if (!show) return;
+    const url = getTrailerUrl(show.name);
+    try {
+      await WebBrowser.openBrowserAsync(url);
+    } catch (error) {
+      Linking.openURL(url);
+    }
+  };
+
+  // Open official site
+  const handleOpenOfficialSite = async () => {
+    if (!show?.officialSite) return;
+    try {
+      await WebBrowser.openBrowserAsync(show.officialSite);
+    } catch (error) {
+      Linking.openURL(show.officialSite);
+    }
+  };
+
+  // Open streaming platform
+  const handleWatchOnPlatform = async (platformName: string) => {
+    if (!show) return;
+    const url = getWatchUrl(platformName, show.name);
+    try {
+      await WebBrowser.openBrowserAsync(url);
+    } catch (error) {
+      Linking.openURL(url);
+    }
+  };
+
+  // Get where to watch info
+  const getWhereToWatch = () => {
+    if (!show) return null;
+    
+    const platforms = [];
+    
+    if (show.webChannel) {
+      platforms.push({
+        name: show.webChannel.name,
+        type: 'streaming' as const,
+        officialSite: show.webChannel.officialSite,
+      });
+    }
+    
+    if (show.streamingInfo) {
+      platforms.push({
+        name: show.streamingInfo.name,
+        type: 'network' as const,
+        officialSite: show.streamingInfo.officialSite,
+      });
+    }
+    
+    return platforms.length > 0 ? platforms : null;
+  };
+
   const seasonEpisodes = episodes.filter(e => e.season === selectedSeason);
   const watchedInSeason = seasonEpisodes.filter(e => watchedEpisodes.includes(e.id)).length;
+  const whereToWatch = getWhereToWatch();
 
   if (loading) {
     return (
@@ -196,9 +256,94 @@ export default function ShowDetailsScreen() {
             </View>
           )}
 
+          {/* Action Buttons */}
+          <View style={styles.actionButtons}>
+            {/* Watch Trailer Button */}
+            <TouchableOpacity
+              style={styles.trailerButton}
+              onPress={handleWatchTrailer}
+            >
+              <Ionicons name="play-circle" size={22} color="#fff" />
+              <Text style={styles.trailerButtonText}>Watch Trailer</Text>
+            </TouchableOpacity>
+
+            {/* Official Site Button */}
+            {show.officialSite && (
+              <TouchableOpacity
+                style={styles.officialButton}
+                onPress={handleOpenOfficialSite}
+              >
+                <Ionicons name="globe-outline" size={20} color="#8b5cf6" />
+                <Text style={styles.officialButtonText}>Official Site</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Where to Watch Section */}
+          <View style={styles.whereToWatchSection}>
+            <Text style={styles.whereToWatchTitle}>
+              <Ionicons name="tv" size={18} color="#fff" /> Where to Watch
+            </Text>
+            
+            {whereToWatch ? (
+              <View style={styles.platformsContainer}>
+                {whereToWatch.map((platform, index) => {
+                  const platformInfo = getPlatformInfo(platform.name);
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      style={[styles.platformButton, { borderColor: platformInfo.color }]}
+                      onPress={() => handleWatchOnPlatform(platform.name)}
+                    >
+                      <Ionicons 
+                        name={platformInfo.icon as any} 
+                        size={20} 
+                        color={platformInfo.color} 
+                      />
+                      <View style={styles.platformInfo}>
+                        <Text style={[styles.platformName, { color: platformInfo.color }]}>
+                          {platform.name}
+                        </Text>
+                        <Text style={styles.platformType}>
+                          {platform.type === 'streaming' ? 'Streaming' : 'TV Network'}
+                        </Text>
+                      </View>
+                      <Ionicons name="open-outline" size={18} color="#888" />
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            ) : (
+              <View style={styles.noPlatformContainer}>
+                <Text style={styles.noPlatformText}>
+                  Search on popular platforms:
+                </Text>
+                <View style={styles.popularPlatforms}>
+                  {['Netflix', 'Prime Video', 'Disney+', 'HBO Max'].map((platform) => {
+                    const platformInfo = getPlatformInfo(platform);
+                    return (
+                      <TouchableOpacity
+                        key={platform}
+                        style={styles.popularPlatformButton}
+                        onPress={() => handleWatchOnPlatform(platform)}
+                      >
+                        <Ionicons 
+                          name={platformInfo.icon as any} 
+                          size={18} 
+                          color={platformInfo.color} 
+                        />
+                        <Text style={styles.popularPlatformText}>{platform}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+          </View>
+
           {show.network && (
             <Text style={styles.network}>
-              <Ionicons name="wifi" size={14} color="#8b5cf6" /> {show.network}
+              <Ionicons name="wifi" size={14} color="#8b5cf6" /> Originally on {show.network}
             </Text>
           )}
 
@@ -294,7 +439,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   heroContainer: {
-    height: height * 0.45,
+    height: height * 0.4,
     position: 'relative',
   },
   heroImage: {
@@ -340,7 +485,7 @@ const styles = StyleSheet.create({
   },
   showTitle: {
     color: '#fff',
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: '700',
     marginBottom: 12,
   },
@@ -378,7 +523,7 @@ const styles = StyleSheet.create({
   genresRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   genreTag: {
     backgroundColor: '#2a2a4a',
@@ -391,6 +536,107 @@ const styles = StyleSheet.create({
   genreText: {
     color: '#8b5cf6',
     fontSize: 12,
+    fontWeight: '500',
+  },
+  actionButtons: {
+    flexDirection: 'row',
+    marginBottom: 16,
+    gap: 12,
+  },
+  trailerButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#E50914',
+    paddingVertical: 14,
+    borderRadius: 12,
+    gap: 8,
+  },
+  trailerButtonText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  officialButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'transparent',
+    paddingVertical: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#8b5cf6',
+    gap: 8,
+  },
+  officialButtonText: {
+    color: '#8b5cf6',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  whereToWatchSection: {
+    backgroundColor: '#2a2a4a',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+  },
+  whereToWatchTitle: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  platformsContainer: {
+    gap: 10,
+  },
+  platformButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a2e',
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  platformInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  platformName: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  platformType: {
+    color: '#888',
+    fontSize: 12,
+    marginTop: 2,
+  },
+  noPlatformContainer: {
+    alignItems: 'center',
+  },
+  noPlatformText: {
+    color: '#888',
+    fontSize: 14,
+    marginBottom: 12,
+  },
+  popularPlatforms: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  popularPlatformButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a2e',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 20,
+    gap: 6,
+  },
+  popularPlatformText: {
+    color: '#fff',
+    fontSize: 13,
     fontWeight: '500',
   },
   network: {

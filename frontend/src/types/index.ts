@@ -1,5 +1,12 @@
 // SeriesHub Types
 
+export interface StreamingInfo {
+  name: string;
+  country: string | null;
+  officialSite: string | null;
+  type: 'network' | 'streaming';
+}
+
 export interface Show {
   id: number;
   name: string;
@@ -13,6 +20,9 @@ export interface Show {
   runtime: number | null;
   language: string;
   type: 'tv' | 'movie';
+  officialSite: string | null;
+  streamingInfo: StreamingInfo | null;
+  webChannel: StreamingInfo | null;
 }
 
 export interface Episode {
