@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "name": "SeriesHub - TV & Movie Guide",
+    "slug": "serieshub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "serieshub",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "description": "Discover trending TV shows, movies, and series. Track episodes, build your watchlist, and never miss your favorite shows. Free streaming guide with episode tracker, release dates, and show recommendations.",
+    "keywords": [
+      "tv shows",
+      "movies",
+      "series tracker",
+      "episode guide",
+      "streaming guide",
+      "watchlist",
+      "tv guide",
+      "show tracker",
+      "binge watch",
+      "netflix guide",
+      "hulu guide",
+      "tv schedule",
+      "new releases",
+      "trending shows",
+      "movie database",
+      "episode tracker",
+      "tv series",
+      "entertainment",
+      "what to watch",
+      "show recommendations"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.serieshub.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Save show posters to your gallery"
+      }
+    },
+    "android": {
+      "package": "com.serieshub.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#1a1a2e"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1a1a2e"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "serieshub-app"
+      }
+    }
+  }
+}
